@@ -1849,7 +1849,7 @@ $("#lang").addEventListener("click", () => { lang = lang === "val" ? "cas" : "va
    Perquè l'Ofrena i l'indult siguen de tots, cal una base de dades. Crea un projecte gratuït a supabase.com,
    executa supabase.sql i posa ací l'URL i la clau "anon" (és pública per disseny: només pot cridar les funcions).
    Si està buit, tot funciona igual però només amb les dades d'aquest navegador. */
-const SUPA_URL = "", SUPA_KEY = "";
+const SUPA_URL = "https://ndgyjwyuwppnueicexab.supabase.co", SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5kZ3lqd3l1d3BwbnVlaWNleGFiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NDcyMDcsImV4cCI6MjExMjMyMzIwN30.QvNjRUZSssGxctZEpAyt_DIKTl528a34blaXX8QIhVQ";
 const comu = (() => {
   const on = !!(SUPA_URL && SUPA_KEY);
   const rpc = async (fn, args) => { const r = await fetch(`${SUPA_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify(args) }); if (!r.ok) throw new Error(fn); return r.json(); };
